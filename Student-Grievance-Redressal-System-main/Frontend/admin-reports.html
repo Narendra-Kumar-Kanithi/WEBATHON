@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS Admin</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="admin.html" class="nav-link">Dashboard</a></li>
+          <li><a href="admin-grievances.html" class="nav-link">All Grievances</a></li>
+          <li><a href="admin-users.html" class="nav-link">Users</a></li>
+          <li><a href="admin-reports.html" class="nav-link active">Reports</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="admin-container">
+      <div class="sidebar">
+        <div class="admin-info">
+          <div class="admin-avatar">👨‍💼</div>
+          <h3>Administrator</h3>
+          <p>admin@gms.com</p>
+        </div>
+        <ul class="admin-menu">
+          <li><a href="admin.html">📊 Dashboard</a></li>
+          <li><a href="admin-grievances.html">📋 All Grievances</a></li>
+          <li><a href="admin-users.html">👥 Manage Users</a></li>
+          <li><a href="admin-reports.html" class="active">📈 Reports</a></li>
+        </ul>
+      </div>
+
+      <main class="admin-content">
+        <div class="header">
+          <h1>System Reports</h1>
+          <p>Generate and view comprehensive system reports</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <button class="btn btn-primary" onclick="generateReport()">Generate Monthly Report</button>
+          <button class="btn btn-secondary" onclick="exportReport()">Export as PDF</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Average Resolution Time</h3>
+            <p class="stat-number">4.5</p>
+            <p class="stat-label">Days</p>
+          </div>
+          <div class="stat-card">
+            <h3>Resolution Rate</h3>
+            <p class="stat-number">87</p>
+            <p class="stat-label">Percent</p>
+          </div>
+          <div class="stat-card">
+            <h3>User Satisfaction</h3>
+            <p class="stat-number">4.2</p>
+            <p class="stat-label">Out of 5</p>
+          </div>
+          <div class="stat-card">
+            <h3>Most Common Category</h3>
+            <p style="font-size: 1.5rem; color: #667eea; margin: 0.5rem 0;">Academic</p>
+            <p class="stat-label">From all grievances</p>
+          </div>
+        </div>
+
+        <div class="charts-section">
+          <div class="chart-container">
+            <h2>Monthly Trend</h2>
+            <canvas id="trendChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h2>Resolution by Priority</h2>
+            <canvas id="priorityChart"></canvas>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function generateReport() {
+      alert('Monthly report generated successfully!');
+    }
+
+    function exportReport() {
+      alert('Report exported as PDF!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const trendCtx = document.getElementById('trendChart');
+      const priorityCtx = document.getElementById('priorityChart');
+
+      if (trendCtx) {
+        new Chart(trendCtx, {
+          type: 'line',
+          data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+              label: 'Grievances',
+              data: [12, 19, 8, 15],
+              borderColor: '#667eea',
+              backgroundColor: 'rgba(102, 126, 234, 0.1)'
+            }]
+          },
+          options: { responsive: true }
+        });
+      }
+
+      if (priorityCtx) {
+        new Chart(priorityCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Low', 'Medium', 'High'],
+            datasets: [{
+              data: [30, 50, 20],
+              backgroundColor: ['#95a5a6', '#f39c12', '#e74c3c']
+            }]
+          },
+          options: { responsive: true }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

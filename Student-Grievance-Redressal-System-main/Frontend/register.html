@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-container">
+      <div class="logo-section">
+        <h1 class="logo">GMS</h1>
+        <p class="tagline">Grievance Management System</p>
+      </div>
+
+      <div class="auth-form-wrapper">
+        <h2 class="form-title">Create New Account</h2>
+
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" placeholder="Enter your full name" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="Enter your email" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password" placeholder="Create a strong password" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" placeholder="Confirm your password" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="regRole">Register As</label>
+            <select id="regRole" class="form-input">
+              <option value="student">Student</option>
+              <option value="faculty">Faculty</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" required>
+            I agree to the Terms and Conditions
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-links">
+          <p>Already have an account? <a href="login.html">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

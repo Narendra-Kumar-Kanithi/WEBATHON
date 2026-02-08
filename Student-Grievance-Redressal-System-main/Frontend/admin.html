@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS Admin</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="admin.html" class="nav-link active">Dashboard</a></li>
+          <li><a href="admin-grievances.html" class="nav-link">All Grievances</a></li>
+          <li><a href="admin-users.html" class="nav-link">Users</a></li>
+          <li><a href="admin-reports.html" class="nav-link">Reports</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="admin-container">
+      <div class="sidebar">
+        <div class="admin-info">
+          <div class="admin-avatar">👨‍💼</div>
+          <h3 id="adminName">Administrator</h3>
+          <p id="adminEmail">admin@gms.com</p>
+        </div>
+        <ul class="admin-menu">
+          <li><a href="admin.html" class="active">📊 Dashboard</a></li>
+          <li><a href="admin-grievances.html">📋 All Grievances</a></li>
+          <li><a href="admin-users.html">👥 Manage Users</a></li>
+          <li><a href="admin-reports.html">📈 Reports</a></li>
+          <li><a href="admin-settings.html">⚙️ Settings</a></li>
+        </ul>
+      </div>
+
+      <main class="admin-content">
+        <div class="header">
+          <h1>Admin Dashboard</h1>
+          <p>System Overview & Statistics</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Grievances</h3>
+            <p class="stat-number" id="totalGrievances">0</p>
+            <p class="stat-label">All submissions</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Review</h3>
+            <p class="stat-number pending" id="pendingCount">0</p>
+            <p class="stat-label">Awaiting action</p>
+          </div>
+          <div class="stat-card">
+            <h3>In Progress</h3>
+            <p class="stat-number in-progress" id="inProgressCount">0</p>
+            <p class="stat-label">Being resolved</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <p class="stat-number" id="totalUsers">0</p>
+            <p class="stat-label">Registered users</p>
+          </div>
+        </div>
+
+        <div class="charts-section">
+          <div class="chart-container">
+            <h2>Grievances by Category</h2>
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h2>Status Distribution</h2>
+            <canvas id="statusChart"></canvas>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <div class="recent-header"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2>Recent Grievances</h2>
+            <button onclick="exportToExcel()" class="btn btn-success" style="background-color: #28a745; color: white;">
+              <i class="fas fa-file-excel"></i> Export to Excel
+            </button>
+          </div>
+          <div id="recentGrievances" class="grievances-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="grievancesList">
+                <tr>
+                  <td colspan="7" class="empty-state">No grievances yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

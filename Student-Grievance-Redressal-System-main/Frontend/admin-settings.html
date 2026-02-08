@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Settings - Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS Admin</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="admin.html" class="nav-link">Dashboard</a></li>
+          <li><a href="admin-grievances.html" class="nav-link">All Grievances</a></li>
+          <li><a href="admin-users.html" class="nav-link">Users</a></li>
+          <li><a href="admin-reports.html" class="nav-link">Reports</a></li>
+          <li><a href="admin-settings.html" class="nav-link active">Settings</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <h1>Admin Settings</h1>
+        <p>Manage system configuration and preferences</p>
+      </div>
+
+      <div class="profile-content">
+        <div class="profile-main">
+          <div class="profile-section">
+            <h2>System Configuration</h2>
+            <div class="form-group">
+              <label for="systemName">System Name</label>
+              <input id="systemName" type="text" class="form-input" value="Grievance Management System">
+            </div>
+            <div class="form-group">
+              <label for="maintenanceMode">Maintenance Mode</label>
+              <select id="maintenanceMode" class="form-input">
+                <option value="off" selected>Off</option>
+                <option value="on">On</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="maxFileSize">Max File Size (MB)</label>
+              <input id="maxFileSize" type="number" class="form-input" value="10">
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Email Configuration</h2>
+            <div class="form-group">
+              <label for="smtpServer">SMTP Server</label>
+              <input id="smtpServer" type="text" class="form-input" placeholder="smtp.gmail.com">
+            </div>
+            <div class="form-group">
+              <label for="smtpPort">SMTP Port</label>
+              <input id="smtpPort" type="number" class="form-input" value="587">
+            </div>
+            <div class="form-group">
+              <label for="emailFrom">Email From</label>
+              <input id="emailFrom" type="email" class="form-input" placeholder="no-reply@gms.com">
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Security Settings</h2>
+            <div class="preference-list">
+              <label class="checkbox-label">
+                <input type="checkbox" checked> Enable two-factor authentication
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" checked> Require strong passwords
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox"> IP whitelisting
+              </label>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Actions</h2>
+            <div class="security-options">
+              <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+              <button class="btn btn-secondary" onclick="resetSettings()">Reset to Default</button>
+            </div>
+          </div>
+
+          <div class="profile-section danger-zone">
+            <h2>Database Management</h2>
+            <p>Backup and manage system data</p>
+            <div class="security-options">
+              <button class="btn btn-outline" onclick="backupDatabase()">Backup Database</button>
+              <button class="btn btn-danger" onclick="clearDatabase()">Clear All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+  <script>
+    function backupDatabase() {
+      const allData = {
+        grievances: localStorage.getItem('grievances'),
+        timestamp: new Date().toISOString()
+      };
+
+      const dataStr = JSON.stringify(allData, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `gms_backup_${Date.now()}.json`;
+      link.click();
+      
+      alert('Database backup created successfully!');
+    }
+
+    function clearDatabase() {
+      if (confirm('Are you sure? This will delete all grievance data!')) {
+        if (confirm('This action cannot be undone. Continue?')) {
+          localStorage.setItem('grievances', '[]');
+          // Clear all user-specific grievance data
+          Object.keys(localStorage).forEach(key => {
+            if (key.startsWith('grievances_')) {
+              localStorage.removeItem(key);
+            }
+          });
+          alert('All data has been cleared.');
+          location.reload();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

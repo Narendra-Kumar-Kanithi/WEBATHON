@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users - Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS Admin</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="admin.html" class="nav-link">Dashboard</a></li>
+          <li><a href="admin-grievances.html" class="nav-link">All Grievances</a></li>
+          <li><a href="admin-users.html" class="nav-link active">Users</a></li>
+          <li><a href="admin-reports.html" class="nav-link">Reports</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="admin-container">
+      <div class="sidebar">
+        <div class="admin-info">
+          <div class="admin-avatar">👨‍💼</div>
+          <h3>Administrator</h3>
+          <p>admin@gms.com</p>
+        </div>
+        <ul class="admin-menu">
+          <li><a href="admin.html">📊 Dashboard</a></li>
+          <li><a href="admin-grievances.html">📋 All Grievances</a></li>
+          <li><a href="admin-users.html" class="active">👥 Manage Users</a></li>
+          <li><a href="admin-reports.html">📈 Reports</a></li>
+        </ul>
+      </div>
+
+      <main class="admin-content">
+        <div class="header">
+          <h1>User Management</h1>
+          <p>Manage system users and their permissions</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <button class="btn btn-primary" onclick="addNewUser()">+ Add New User</button>
+        </div>
+
+        <div class="recent-section">
+          <h2>Registered Users</h2>
+          <div class="grievances-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersList">
+                <tr>
+                  <td colspan="7" class="empty-state">No users found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin-users.js"></script>
+
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

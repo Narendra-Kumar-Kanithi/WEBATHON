@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-container">
+      <div class="logo-section">
+        <h1 class="logo">GMS</h1>
+        <p class="tagline">Grievance Management System</p>
+      </div>
+
+      <div class="auth-form-wrapper">
+        <h2 class="form-title">Welcome Back</h2>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="Enter your email" required class="form-input"
+              autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter your password" required class="form-input"
+              autocomplete="new-password">
+          </div>
+
+          <div class="form-group">
+            <label for="role">Login As</label>
+            <select id="role" class="form-input">
+              <option value="student">Student</option>
+              <option value="faculty">Faculty</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <div class="auth-links">
+          <p>Don't have an account? <a href="register.html">Sign Up</a></p>
+          <p><a href="#forgot">Forgot Password?</a></p>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <p>&copy; 2026 Grievance Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

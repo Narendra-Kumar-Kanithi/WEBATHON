@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="grievance.html" class="nav-link">Submit Grievance</a></li>
+          <li><a href="mygrievances.html" class="nav-link">My Grievances</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="settings.html" class="nav-link active">Settings</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <h1>Settings</h1>
+        <p>Manage your application preferences</p>
+      </div>
+
+      <div class="profile-content">
+        <div class="profile-main">
+          <div class="profile-section">
+            <h2>Notification Settings</h2>
+            <div class="preference-list">
+              <label class="checkbox-label">
+                <input id="emailNotify" type="checkbox" checked> Email notifications
+              </label>
+              <label class="checkbox-label">
+                <input id="smsNotify" type="checkbox" checked> SMS notifications
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" checked> In-app notifications
+              </label>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Application Settings</h2>
+            <div class="form-group">
+              <label for="theme">Theme</label>
+              <select id="theme" class="form-input">
+                <option value="light" selected>Light</option>
+                <option value="dark">Dark</option>
+                <option value="auto">Auto (System)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="language">Language</label>
+              <select id="language" class="form-input">
+                <option value="en" selected>English</option>
+                <option value="hi">Hindi</option>
+                <option value="fr">French</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Data Management</h2>
+            <div class="security-options">
+              <button class="btn btn-outline" onclick="exportData()">Export My Data</button>
+              <button class="btn btn-secondary" onclick="saveSettings()">Save Settings</button>
+            </div>
+          </div>
+
+          <div class="profile-section danger-zone">
+            <h2>About This Application</h2>
+            <p>
+              <strong>Grievance Management System (GMS)</strong><br>
+              Version: 1.0.0<br>
+              &copy; 2026 All Rights Reserved<br><br>
+              This is a comprehensive digital platform for managing student and faculty grievances efficiently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

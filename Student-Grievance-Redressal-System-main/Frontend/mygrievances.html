@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Grievances - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/grievances-list.css">
+</head>
+
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="grievance.html" class="nav-link">Submit Grievance</a></li>
+          <li><a href="mygrievances.html" class="nav-link active">My Grievances</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="grievances-container">
+      <div class="filter-header">
+        <h1>My Grievances</h1>
+        <div class="filter-controls">
+          <input id="searchInput" type="text" placeholder="Search by title or ID..." class="form-input filter-input">
+          <select id="statusFilter" class="form-input filter-input">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <select id="categoryFilter" class="form-input filter-input">
+            <option value="">All Categories</option>
+            <option value="academic">Academic</option>
+            <option value="disciplinary">Disciplinary</option>
+            <option value="hostel">Hostel</option>
+            <option value="canteen">Canteen</option>
+            <option value="library">Library</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="grievancesList" class="grievances-list">
+        <p class="empty-state">No grievances found. <a href="grievance.html">Submit a new grievance</a></p>
+      </div>
+
+      <div id="grievanceDetail" class="grievance-detail hidden">
+        <div class="modal-content">
+          <button onclick="closeDetail()" class="close-btn">✕</button>
+          <h2 id="detailTitle"></h2>
+          <div class="detail-grid">
+            <div>
+              <p><strong>ID:</strong> <span id="detailId"></span></p>
+              <p><strong>Status:</strong> <span id="detailStatus" class="status-badge"></span></p>
+              <p><strong>Category:</strong> <span id="detailCategory"></span></p>
+              <p><strong>Priority:</strong> <span id="detailPriority"></span></p>
+            </div>
+            <div>
+              <p><strong>Submitted:</strong> <span id="detailDate"></span></p>
+              <p><strong>Last Updated:</strong> <span id="detailUpdated"></span></p>
+              <p><strong>Assigned To:</strong> <span id="detailAssigned"></span></p>
+            </div>
+          </div>
+          <div class="detail-description">
+            <h3>Description</h3>
+            <p id="detailDescription"></p>
+          </div>
+          <div class="detail-attachments">
+            <h3>Attachments</h3>
+            <div id="detailAttachments" class="attachments-grid"></div>
+          </div>
+          <div class="detail-comments">
+            <h3>Status Updates</h3>
+            <div id="detailComments"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/mygrievances.js"></script>
+</body>
+
+</html>

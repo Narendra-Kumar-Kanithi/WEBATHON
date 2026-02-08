@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="grievance.html" class="nav-link">Submit Grievance</a></li>
+          <li><a href="mygrievances.html" class="nav-link">My Grievances</a></li>
+          <li><a href="profile.html" class="nav-link active">Profile</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <h1>My Profile</h1>
+        <p>Manage your account information</p>
+      </div>
+
+      <div class="profile-content">
+        <div class="profile-sidebar">
+          <div class="profile-avatar">👤</div>
+          <h2 id="userName"></h2>
+          <p id="userRole" class="user-role"></p>
+          <button class="btn btn-secondary" onclick="editProfile()">Edit Profile</button>
+        </div>
+
+        <div class="profile-main">
+          <div class="profile-section">
+            <h2>Personal Information</h2>
+            <div class="info-grid">
+              <div class="info-item">
+                <label>Full Name</label>
+                <p id="displayName"></p>
+              </div>
+              <div class="info-item">
+                <label>Email Address</label>
+                <p id="displayEmail"></p>
+              </div>
+              <div class="info-item">
+                <label>Phone Number</label>
+                <p id="displayPhone">Not provided</p>
+              </div>
+              <div class="info-item">
+                <label>Roll Number / ID</label>
+                <p id="displayRollNumber"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Account Security</h2>
+            <div class="security-options">
+              <button class="btn btn-outline" onclick="changePassword()">Change Password</button>
+              <button class="btn btn-outline" onclick="twoFactorAuth()">Two-Factor Authentication</button>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h2>Notification Preferences</h2>
+            <div class="preference-list">
+              <label class="checkbox-label">
+                <input type="checkbox" checked> Email notifications for grievance updates
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" checked> SMS notifications
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox"> Weekly summary email
+              </label>
+            </div>
+            <button class="btn btn-primary" onclick="savePreferences()">Save Preferences</button>
+          </div>
+
+          <div class="profile-section danger-zone">
+            <h2>Danger Zone</h2>
+            <p>Irreversible actions</p>
+            <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Profile Modal -->
+      <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeEditModal()">✕</span>
+          <h2>Edit Profile</h2>
+          <form id="editForm" onsubmit="saveProfile(event)">
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input id="editName" type="text" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="editPhone">Phone Number</label>
+              <input id="editPhone" type="tel" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="editRollNumber">Roll Number / ID</label>
+              <input id="editRollNumber" type="text" class="form-input">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Change Password Modal -->
+      <div id="passwordModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closePasswordModal()">✕</span>
+          <h2>Change Password</h2>
+          <form id="passwordForm" onsubmit="updatePassword(event)">
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input id="currentPassword" type="password" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input id="newPassword" type="password" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="confirmNewPassword">Confirm New Password</label>
+              <input id="confirmNewPassword" type="password" class="form-input" required>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Update Password</button>
+              <button type="button" class="btn btn-secondary" onclick="closePasswordModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

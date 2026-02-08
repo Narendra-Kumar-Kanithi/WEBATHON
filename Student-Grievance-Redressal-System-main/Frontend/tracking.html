@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Grievance - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tracking.css">
+</head>
+
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="grievance.html" class="nav-link">Submit Grievance</a></li>
+          <li><a href="mygrievances.html" class="nav-link">My Grievances</a></li>
+          <li><a href="tracking.html" class="nav-link active">Track Status</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="tracking-container">
+      <div class="tracking-header">
+        <h1>Track Your Grievance</h1>
+        <p>Monitor the status of your submitted grievances in real-time</p>
+      </div>
+
+      <div class="tracking-search">
+        <input id="grievanceIdInput" type="text" placeholder="Enter Grievance ID (e.g., GMS-001)" class="form-input">
+        <button onclick="searchGrievance()" class="btn btn-primary">Search</button>
+      </div>
+
+      <div id="trackingResult" class="tracking-result hidden">
+        <div class="grievance-card">
+          <div class="card-header">
+            <h2 id="trackTitle"></h2>
+            <span id="trackStatus" class="status-badge"></span>
+          </div>
+
+          <div class="card-details">
+            <div class="detail-item">
+              <span class="label">Grievance ID</span>
+              <span class="value" id="trackId"></span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Category</span>
+              <span class="value" id="trackCategory"></span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Priority</span>
+              <span class="value" id="trackPriority"></span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Date of Incident</span>
+              <span class="value" id="trackIncidentDate"></span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Submitted On</span>
+              <span class="value" id="trackDate"></span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Est. Resolution</span>
+              <span class="value" id="trackResolutionTime"></span>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <h3>Processing Timeline</h3>
+            <div class="timeline-item">
+              <div class="timeline-dot completed"></div>
+              <div class="timeline-content">
+                <h4>Submitted</h4>
+                <p id="timelineSubmitted"></p>
+              </div>
+            </div>
+            <div class="timeline-item" id="timelineAcknowledged">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h4>Acknowledged</h4>
+                <p id="timelineAckDate"></p>
+              </div>
+            </div>
+            <div class="timeline-item" id="timelineAssigned">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h4>Assigned Handler</h4>
+                <p id="timelineAssignDate"></p>
+              </div>
+            </div>
+            <div class="timeline-item" id="timelineResolved">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h4>Resolved</h4>
+                <p id="timelineResolvedDate"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <h3>Resolution Progress</h3>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText" class="progress-text"></p>
+          </div>
+
+          <div class="attachments-section">
+            <h3>Attachments</h3>
+            <div id="trackAttachments" class="attachments-grid"></div>
+          </div>
+
+          <div class="notes-section">
+            <h3>Latest Updates</h3>
+            <div id="trackNotes" class="notes-list"></div>
+          </div>
+        </div>
+
+        <div id="notFound" class="alert alert-error hidden">
+          <h3>Grievance Not Found</h3>
+          <p>The grievance ID you entered could not be found. Please check and try again.</p>
+        </div>
+      </div>
+
+      <div class="empty-state">
+        <p>👇 Enter a grievance ID above to track its status</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tracking.js"></script>
+  <style>
+    .attachments-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .attachment-thumb {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+      transition: transform 0.2s;
+    }
+
+    .attachment-thumb:hover {
+      transform: scale(1.05);
+    }
+
+    .no-attachments {
+      color: #888;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+  </style>
+</body>
+
+</html>

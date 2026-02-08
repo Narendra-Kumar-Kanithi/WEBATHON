@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Grievances - Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/grievances-list.css">
+</head>
+
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS Admin</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="admin.html" class="nav-link">Dashboard</a></li>
+          <li><a href="admin-grievances.html" class="nav-link active">All Grievances</a></li>
+          <li><a href="admin-users.html" class="nav-link">Users</a></li>
+          <li><a href="admin-reports.html" class="nav-link">Reports</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="grievances-container">
+      <div class="filter-header">
+        <h1>All Grievances</h1>
+        <div class="filter-controls">
+          <input id="adminSearchInput" type="text" placeholder="Search by title or ID..."
+            class="form-input filter-input">
+          <select id="adminStatusFilter" class="form-input filter-input">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <select id="adminCategoryFilter" class="form-input filter-input">
+            <option value="">All Categories</option>
+            <option value="academic">Academic</option>
+            <option value="disciplinary">Disciplinary</option>
+            <option value="hostel">Hostel</option>
+            <option value="canteen">Canteen</option>
+            <option value="library">Library</option>
+            <option value="other">Other</option>
+          </select>
+          <button onclick="exportToExcel()" class="btn btn-success" style="background-color: #28a745; color: white;">
+            <i class="fas fa-file-excel"></i> Export to Excel
+          </button>
+        </div>
+      </div>
+
+      <div id="adminGrievancesList" class="grievances-list">
+        <p class="empty-state">No grievances found</p>
+      </div>
+
+      <div id="adminGrievanceDetail" class="grievance-detail hidden">
+        <div class="modal-content">
+          <button onclick="closeAdminDetail()" class="close-btn">✕</button>
+          <h2 id="adminDetailTitle"></h2>
+          <div class="detail-grid">
+            <div>
+              <p><strong>ID:</strong> <span id="adminDetailId"></span></p>
+              <p><strong>Status:</strong> <span id="adminDetailStatus"></span></p>
+              <p><strong>Category:</strong> <span id="adminDetailCategory"></span></p>
+              <p><strong>Priority:</strong> <span id="adminDetailPriority"></span></p>
+            </div>
+            <div>
+              <p><strong>Submitted:</strong> <span id="adminDetailDate"></span></p>
+              <p><strong>Assigned To:</strong> <span id="adminDetailAssignee">Unassigned</span></p>
+              <button id="btnAssign" class="btn btn-primary" style="margin-top: 1rem;">
+                Assign Handler
+              </button>
+            </div>
+          </div>
+          <div class="detail-description">
+            <h3>Description</h3>
+            <p id="adminDetailDescription"></p>
+          </div>
+          <div class="detail-attachments">
+            <h3>Attachments</h3>
+            <div id="adminDetailAttachments" class="attachments-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin-grievances.js"></script>
+</body>
+
+</html>

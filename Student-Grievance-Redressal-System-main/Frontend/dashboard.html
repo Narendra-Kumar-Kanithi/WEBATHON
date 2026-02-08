@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+          <li><a href="grievance.html" class="nav-link">Submit Grievance</a></li>
+          <li><a href="mygrievances.html" class="nav-link">My Grievances</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="dashboard-container">
+      <div class="sidebar">
+        <div class="user-info">
+          <div class="user-avatar">👤</div>
+          <h3 id="userName">User Name</h3>
+          <p id="userRole">Student</p>
+        </div>
+        <ul class="sidebar-menu">
+          <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+          <li><a href="grievance.html">📝 New Grievance</a></li>
+          <li><a href="mygrievances.html">📋 My Grievances</a></li>
+          <li><a href="tracking.html">🔍 Track Status</a></li>
+          <li><a href="profile.html">👤 Profile</a></li>
+          <li><a href="settings.html">⚙️ Settings</a></li>
+        </ul>
+      </div>
+
+      <main class="main-content">
+        <div class="header">
+          <h1 id="welcomeMessage">Welcome to Dashboard</h1>
+          <p>Track and manage your grievances efficiently</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Grievances</h3>
+            <p class="stat-number" id="totalGrievances">0</p>
+            <p class="stat-label">All submitted grievances</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending</h3>
+            <p class="stat-number pending" id="pendingGrievances">0</p>
+            <p class="stat-label">Awaiting review</p>
+          </div>
+          <div class="stat-card">
+            <h3>In Progress</h3>
+            <p class="stat-number in-progress" id="inProgressGrievances">0</p>
+            <p class="stat-label">Being processed</p>
+          </div>
+          <div class="stat-card">
+            <h3>Resolved</h3>
+            <p class="stat-number resolved" id="resolvedGrievances">0</p>
+            <p class="stat-label">Completed</p>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <h2>Recent Grievances</h2>
+          <div id="recentGrievances" class="grievances-list">
+            <p class="empty-state">No grievances yet. <a href="grievance.html">Submit one</a></p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

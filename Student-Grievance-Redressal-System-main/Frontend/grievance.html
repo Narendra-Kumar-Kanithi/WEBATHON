@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Grievance - Grievance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/grievance.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <h2>GMS</h2>
+      </div>
+      <div class="navbar-menu">
+        <ul class="nav-list">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="grievance.html" class="nav-link active">Submit Grievance</a></li>
+          <li><a href="mygrievances.html" class="nav-link">My Grievances</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="grievance-container">
+      <div class="form-header">
+        <h1>Submit a New Grievance</h1>
+        <p>Please provide detailed information about your grievance</p>
+      </div>
+
+      <form id="grievanceForm" onsubmit="handleSubmitGrievance(event)" class="grievance-form">
+        <div class="form-group">
+          <label for="grievanceTitle">Grievance Title *</label>
+          <input 
+            id="grievanceTitle" 
+            type="text"
+            placeholder="Brief summary of your issue" 
+            required
+            class="form-input"
+            maxlength="100"
+          >
+          <small id="titleCount">0/100</small>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" class="form-input" required>
+            <option value="">-- Select Category --</option>
+            <option value="academic">Academic</option>
+            <option value="disciplinary">Disciplinary</option>
+            <option value="hostel">Hostel</option>
+            <option value="canteen">Canteen</option>
+            <option value="library">Library</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="priority">Priority Level *</label>
+            <select id="priority" class="form-input" required>
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="grievanceDate">Date of Incident *</label>
+            <input 
+              id="grievanceDate" 
+              type="date"
+              required
+              class="form-input"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Detailed Description *</label>
+          <textarea 
+            id="description" 
+            placeholder="Please describe your grievance in detail. Include all relevant information that will help us understand and resolve your issue."
+            required
+            class="form-textarea"
+            rows="8"
+            maxlength="2000"
+          ></textarea>
+          <small id="descriptionCount">0/2000</small>
+        </div>
+
+        <div class="form-group">
+          <label for="attachment">Attachments (Optional)</label>
+          <div class="file-upload">
+            <input 
+              id="attachment" 
+              type="file"
+              multiple
+              class="file-input"
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+            >
+            <p class="file-info">Allowed formats: PDF, DOC, DOCX, JPG, PNG</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactPreference">Preferred Contact Method</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="contact" value="email" checked> Email
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="contact" value="phone"> Phone
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="contact" value="both"> Both
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Grievance</button>
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+          <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+        </div>
+      </form>
+
+      <div id="successMessage" class="alert alert-success hidden">
+        <h3>✓ Success</h3>
+        <p>Your grievance has been submitted successfully. <strong id="grievanceId"></strong></p>
+        <p>You can track the status in <a href="mygrievances.html">My Grievances</a></p>
+      </div>
+
+      <div id="errorMessage" class="alert alert-error hidden">
+        <h3>✗ Error</h3>
+        <p id="errorText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/grievance.js"></script>
+</body>
+</html>
